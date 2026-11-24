@@ -35,7 +35,7 @@ Full extraction (~55 weak spots) lives in `QUESTIONS.md` under `## 2026-08-30 �
 
 ## Options for next session
 
-**K8s basics partly done (2026-11-24):** covered the Deployment/ReplicaSet reconcile loop, rolling updates (`maxSurge`/`maxUnavailable`), and probes. All logged in `QUESTIONS.md` as redrill items (see the 2026-11-24 entries). Resume with the **ConfigMap vs. Secret** question (where do a DB password and a log level go, and how do they reach the container), then Services, namespaces. Guess-first nudging worked on the probe question, so keep using it.
+**K8s basics partly done (2026-11-24):** covered the Deployment/ReplicaSet reconcile loop, rolling updates (`maxSurge`/`maxUnavailable`), and probes. All logged in `QUESTIONS.md` as redrill items (see the 2026-11-24 entries). **User wants the next session to start on a different topic, not K8s** (see the options below). The remaining K8s items (ConfigMap vs. Secret, Services, namespaces) can wait. Guess-first nudging worked on the probe question, so keep using it.
 
 No fixed decision pending otherwise — pick based on what's fresher:
 - Finish the last two Week 2 quiz topics: idempotency keys/outbox/retry-backoff, K8s basics (resume from the Deployment/ReplicaSet question above) — this closes out Week 2's quiz-topics list entirely.
