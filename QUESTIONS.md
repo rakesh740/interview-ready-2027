@@ -85,3 +85,11 @@ Running log of interview-quiz sessions: topic covered, date, and weak spots to r
   - **Right shape, no mechanism.** First answer ("kubernetes manager sees the status... starts the replacements") had the desired-vs-actual idea but named no component, and miscounted (said 0 replicas; it's 2 of 3 after deleting one). After one push (which controller? how does it "see" — poll or push? what does it talk to?) the answer was "not sure, can you explain it" — full explanation given directly. Redrill from scratch: API server as sole front door to etcd, ReplicaSet (not Deployment) owns pods via `ownerReferences` + selector, watch/informer rather than polling, controllers never call each other.
   - Zero-attempt pattern recurred on the push step (no guess offered). Still worth nudging for a guess first.
 - Not yet covered: rest of K8s basics (services, configmaps/secrets, namespaces, Deployment-vs-ReplicaSet rollout role) and idempotency keys/outbox/retry-backoff.
+
+### 2026-11-24 (later in session) — K8s: rolling updates + probes
+- Covered: rolling update (Deployment creates a new ReplicaSet per pod-template hash, shifts replicas bounded by `maxSurge`/`maxUnavailable`, gated on Ready; rollback = scale old RS back up); readiness vs. liveness vs. startup probes and the readiness chain (kubelet runs probe → Pod `Ready` condition via API server → EndpointSlice controller → kube-proxy iptables/IPVS).
+- Weak spots:
+  - **Rolling update mechanism — flat "not sure," no attempt** despite being asked for a guess up front. Full explanation given. Redrill: new-ReplicaSet-per-template, `maxSurge`/`maxUnavailable` semantics, readiness as the rollout gate.
+  - **Liveness/readiness conflation** — named "readiness probe" correctly but said the pod would be "marked as failure and restart multiple times" (that's liveness). Mechanism chain after kubelet reporting to the API server (EndpointSlice controller, kube-proxy) wasn't known. Needs redrill; startupProbe not yet known.
+- Zero-attempt pattern: 3 of 4 K8s questions today opened with "not sure." Nudging for a guess got a real attempt on the probe question, so keep doing it.
+- Unasked: ConfigMap vs. Secret (env var vs. volume mount delivery), Services types, namespaces, idempotency keys/outbox/retry-backoff.
