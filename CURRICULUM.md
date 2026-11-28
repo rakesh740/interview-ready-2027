@@ -29,6 +29,23 @@ proto/   operator/   deploy/{k8s,helm}/   .github/workflows/
 
 ---
 
+## Reference reading — to read and understand
+
+Local PDFs in `/Users/rakeshrakshit/Documents/System design/`. These are for **reading and understanding the underlying mechanisms**, not skimming. This is aimed at the recurring "right conclusion, no mechanism" gap logged in `QUESTIONS.md`. After reading a section, expect to be quizzed on the mechanism. Chapter pointers below are from memory of the usual layouts and are unverified, so check them against each PDF's table of contents.
+
+| Book / paper | Read for | Maps to |
+|---|---|---|
+| *Designing Data-Intensive Applications* (Kleppmann) | Transactions and isolation (write skew, SSI), distributed-systems trouble, consistency and consensus, stream processing and end-to-end idempotence/exactly-once | Week 2 Postgres redrill (SSI, deadlocks) and idempotency/outbox; Weeks 5, 9 (Kafka, leader election) |
+| *Database Internals* (Petrov) | B-tree/storage-engine structure, then the distributed half (replication, consensus) | Open redrill items: B-tree/seq-scan cost and GIN-vs-GiST; Raft/leader-election framing in Week 9 |
+| *Ace the System Design Interview: Job Scheduling System* (Zhang, article PDF) | A worked design of a job scheduler | The project's scheduler/DAG design and the TPS/architecture story |
+| *System Design Interview* Vol. 1 and Vol. 2 (Xu) | Interview-format design walkthroughs | Weeks 17-18 mock interviews; pick chapters near the project (rate limiter, distributed message queue, job scheduler if present) |
+| *System Design: The Big Archive* (ByteByteGo) | Quick-reference diagrams | Revision before mock interviews |
+| *Scaling Memcache at Facebook* (paper) | Caching at scale: invalidation, leases, thundering herd | Optional; relevant if a cache layer is added in Weeks 5-10 |
+
+Priority order: DDIA first, since it covers the most open gaps, then Database Internals. The rest are lower priority.
+
+---
+
 ## Month 1 (Weeks 1-4) — Foundation: core scheduler, DAG workflows, Postgres deep dive
 
 **Target by end of Month 1**: a real scheduler is running inside the local `kind` cluster, backed by a Postgres schema you can defend in depth (indexing, isolation levels, query plans), and can execute a 3-step DAG workflow end to end, surviving a pod restart.
